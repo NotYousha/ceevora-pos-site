@@ -315,7 +315,7 @@ def page(lang, key, slug, k, T):
   <div class="nav-end">
     <a class="navhome" href="{home}" aria-label="{U["home"]}" title="{U["home"]}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></a>
     {navbtn(lang)}
-    <a class="lang lg-chip" href="{other}" lang="{U["olang"]}" hreflang="{U["olang"]}" onclick="try{{localStorage.setItem('lang','{U["olang"]}')}}catch(e){{}}"><img src="{R}assets/flags/{U["flag"]}.svg" alt="" width="27" height="18"><span>{U["other"]}</span></a>
+    <a class="lang lg-chip" href="{other}" lang="{U["olang"]}" hreflang="{U["olang"]}" aria-label="{U["other"]}" onclick="try{{localStorage.setItem('lang','{U["olang"]}')}}catch(e){{}}"><img src="{R}assets/flags/{U["flag"]}.svg" alt="" width="27" height="18"><span>{U["other"]}</span></a>
     <a class="btn btn-solid nav-cta" href="{home}#contact">{U["demo"]}</a>
   </div>
 </header>

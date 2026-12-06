@@ -116,6 +116,7 @@ function render() {
   fl.src = `${ROOT}assets/flags/${ca ? "ca" : "sa"}.svg`; // vector, so the Saudi calligraphy stays sharp at any screen density
   fl.width = ca ? 32 : 27; fl.height = ca ? 16 : 18;
   $("#langLabel").textContent = STR[other].lang_full;
+  $("#langBtn").setAttribute("aria-label", STR[other].lang_full); // the label hides on phones: the flag alone has no name
   fillCountries();
   window.__syncSettings?.();
   renderQuote();

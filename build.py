@@ -45,6 +45,11 @@ for attr, name, val in [("name", "description", A["metaDesc"]), ("property", "og
                         ("name", "twitter:image", SITE + "assets/og-ar.jpg?v=3"), ("property", "og:image:alt", "شاشة الكاشير ولوحة التحكم في سيڤورا POS")]:
     ar = meta(ar, attr, name, val)
 ar = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{SITE}ar/">', ar)
+# The language button offers English from the first paint (its label hides on phones: the aria-label names it).
+ar = ar.replace('id="langBtn" type="button" lang="ar" aria-label="العربية"><img id="langFlag" src="assets/flags/sa.svg" alt="" width="27" height="18"',
+                'id="langBtn" type="button" lang="en" aria-label="English"><img id="langFlag" src="assets/flags/ca.svg" alt="" width="32" height="16"', 1)
+ar = ar.replace('<span id="langLabel">العربية</span>', '<span id="langLabel">English</span>', 1)
+assert 'aria-label="English"><img id="langFlag"' in ar, "Arabic language button not set"
 
 
 # Arabic screenshots from the first paint (no English image fetched first)
